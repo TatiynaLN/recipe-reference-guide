@@ -1,4 +1,4 @@
-const BASE_URL = '/recipes.json'
+const BASE_URL = `${import.meta.env.BASE_URL}recipes.json`
 
 export async function meal(mealId) {
     try {
@@ -13,11 +13,11 @@ export async function meal(mealId) {
         if (!mealId) {
             throw new Error('Ошибка id пуст')
         }
-        
+
         return data.filter(el => el.idMeal === mealId)[0]
 
     } catch (error) {
         console.error('Ошибка при поиске рецептов:', error);
-        return []; 
+        return [];
     }
 }

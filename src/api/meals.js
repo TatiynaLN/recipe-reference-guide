@@ -1,4 +1,4 @@
-const BASE_URL = '/recipes.json'
+const BASE_URL = `${import.meta.env.BASE_URL}recipes.json`
 
 export async function getMeals(query) {
     try {
