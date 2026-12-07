@@ -9,7 +9,6 @@
         <RouterLink :to="`/wish/${props.id}`">
             <el-button type="warning" plain>Подробнее</el-button>
         </RouterLink>
-        <!-- Иконка всегда красная, так как мы в избранном -->
         <el-button type="warning" plain @click="$emit('toggle')">
             <slot name="icon-star">
                 <el-icon ><Star /></el-icon>

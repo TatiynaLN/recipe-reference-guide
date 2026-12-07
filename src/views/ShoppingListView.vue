@@ -13,7 +13,7 @@
                         <div class="shop-list__list">
                             <div class="shop-list__item" v-for="item in shoppingItems" :key="item.id" :id="item.id">
                                 <div class="shop-list__hide-checkbox">
-                                    <el-checkbox :model-value="item.isBought" 
+                                    <el-checkbox :model-value="item.isBought"
                                         @change="shopList.toggleBought(item)" class="shop-list__input" :label="item.name"/>
                                 </div>
                                 <el-button type="danger" :icon="Delete" circle @click="shopList.removeItem(item)"/>
@@ -32,20 +32,19 @@
                             </template>
                         </el-popover>
                     </template>
-                    <el-empty 
-                        v-else 
-                        description="Список покупок пуст" 
+                    <el-empty
+                        v-else
+                        description="Список покупок пуст"
                     />
                 </div>
             </div>
         </div>
     </main>
-
 </template>
 <script setup>
 import { Delete } from '@element-plus/icons-vue'
 import { useShoppingList } from '@/stores/shoppingList';
-import { storeToRefs } from 'pinia'; 
+import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue'
 
 const shopList = useShoppingList()

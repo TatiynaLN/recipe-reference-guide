@@ -26,10 +26,10 @@
             <div class="detail__ingredients">
               <h3 class="detail__subtitle">Ингредиенты:</h3>
               <ul class="detail__ingredients-list">
-                <li class="detail__ingredients-item" 
-                  v-for="ing in elem.ingredients" 
+                <li class="detail__ingredients-item"
+                  v-for="ing in elem.ingredients"
                   :key="ing"
-                >  
+                >
                   {{ ing }}
                 </li>
               </ul>
@@ -39,7 +39,7 @@
         <div class="detail__instructions" v-html="elem.strInstructions"></div>
       </div>
     </div>
-    
+
   </div>
   <div  v-else class="container">
     Загрузка...

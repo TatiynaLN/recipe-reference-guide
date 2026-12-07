@@ -13,7 +13,7 @@ export async function getMeals(query) {
         // Если поисковый запрос пустой, возвращаем все рецепты
         if (!query.trim()) return data;
 
-        // Ищем по названию блюда или по категории (например, "Курица" или "Паста")
+        // Ищем по названию блюда или по категории
         const lowerQuery = query.toLowerCase();
 
         return data.filter(meal =>
