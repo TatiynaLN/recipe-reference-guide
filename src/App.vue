@@ -1,82 +1,124 @@
-<script setup>
-import { RouterLink, RouterView } from 'vue-router'
-</script>
-
 <template>
-  <header>
-    <!-- <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" /> -->
-
-    <div class="wrapper">
-
-      <nav>
-        <!-- <RouterLink to="/">Home</RouterLink> -->
-      </nav>
+  <header class="header">
+    <div class="container">
+      <div class="header__inner">
+        <nav class="header__nav">
+          <RouterLink class="link header__link" to="/">Главная</RouterLink>
+          <RouterLink class="link header__link" to="/shopping">Список покупок</RouterLink>
+        </nav>
+        <RouterLink to="/favorites" class="header__favorite">
+          <el-icon color="white" class="header__favorite-star"><StarFilled /></el-icon>
+          <span class="header__favorite-count">{{favoritesList.length}}</span>
+        </RouterLink>
+      </div>
     </div>
   </header>
 
   <RouterView />
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <nav class="footer__nav">
+          <RouterLink class="link" to="/">Главная</RouterLink>
+          <RouterLink class="link" to="/favorites">Избранное</RouterLink>
+          <RouterLink class="link" to="/shopping">Список покупок</RouterLink>
+        </nav>
+      </div>
+    </div>
+  </footer>
 </template>
+<script setup>
+  import { RouterLink, RouterView } from 'vue-router'
 
-<style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
-}
+  import { favorites } from '@/stores/favorites.js'
+  import { storeToRefs } from 'pinia'
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
+  const favList = favorites()
+  const { favoritesList } = storeToRefs(favList)
+</script>
 
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
-}
+<style lang="scss" scoped>
+  .header {
+    width: 100%;
+    padding: 24px 0;
+    background-color: rgba(255, 165, 0, 0.85);
 
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
+    &__inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+    } 
 
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
+    &__favorite {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
 
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
+      &:hover {
+        .header__favorite-star {
+          transform: scale(1.2);
+        }
+      }
 
-nav a:first-of-type {
-  border: 0;
-}
+      &-star {
+        width: 24px;
+        height: 24px;
+        transition: all .3s;
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      &-count {
+        color: #fff;
+      }
+    }
+
+    &__nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: max-content;
+    }
+
+    &__link {
+      transition: all .3s;
+
+      &:hover {
+        color: rgba(255, 255, 255, .8);
+      }
+
+      &.router-link-active {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        pointer-events: none;
+      }
+    }
   }
 
-  .logo {
-    margin: 0 2rem 0 0;
+  .link {
+      color: #fff;
+      font-size: 16px;
   }
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+  .footer {
+    width: 100%;
+    padding: 24px 0;
+    background-color: rgba(255, 165, 0, 0.85);
+    margin-top: auto;
 
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
+    &__inner {
+      width: 100%;
+    } 
 
-    padding: 1rem 0;
-    margin-top: 1rem;
+    &__nav {
+      display: flex;
+      gap: 16px;
+    }
   }
-}
 </style>
