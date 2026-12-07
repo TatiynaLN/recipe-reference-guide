@@ -1,25 +1,23 @@
 <template>
-      <el-col :span="8">
-          <el-card :body-style="{ padding: '0px', display: 'grid' }" shadow="hover" class="card__item">
-            <img :src="strMealThumb" :alt="strMeal" class="card__image" loading="lazy" />
-            <div class="card__cont">
-              <h3 class="card__title">{{ strMeal }}</h3>
-              <p class="card__category">{{ strCategory }} | {{ strArea }}</p>
+  <el-card :body-style="{ padding: '0px', display: 'grid' }" shadow="hover" class="card__item">
+    <img :src="strMealThumb" :alt="props.strMeal" class="card__image" loading="lazy" />
+    <div class="card__cont">
+      <h3 class="card__title">{{ props.strMeal }}</h3>
+      <p class="card__category">{{ props.strCategory }} | {{ props.strArea }}</p>
 
-              <div class="card__cont-foot">
-                <RouterLink :to="`/wish/${id}`">
-                    <el-button type="warning" plain>Подробнее</el-button>
-                </RouterLink>
-                <!-- Иконка всегда красная, так как мы в избранном -->
-                <el-button type="warning" plain @click="$emit('toggle')">
-                    <slot name="icon-star">
-                        <el-icon ><Star /></el-icon>
-                    </slot>
-                </el-button>
-              </div>
-            </div>
-          </el-card>
-      </el-col>
+      <div class="card__cont-foot">
+        <RouterLink :to="`/wish/${props.id}`">
+            <el-button type="warning" plain>Подробнее</el-button>
+        </RouterLink>
+        <!-- Иконка всегда красная, так как мы в избранном -->
+        <el-button type="warning" plain @click="$emit('toggle')">
+            <slot name="icon-star">
+                <el-icon ><Star /></el-icon>
+            </slot>
+        </el-button>
+      </div>
+    </div>
+  </el-card>
 </template>
 
 <script setup>

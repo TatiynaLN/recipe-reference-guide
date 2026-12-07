@@ -5,7 +5,11 @@
 
       <!-- Если идет загрузка, показываем скелетоны -->
       <el-row v-if="isLoading" :gutter="20">
-        <el-col :span="8" v-for="i in 3" :key="i" class="mb-4">
+        <el-col :xs="24"
+                :sm="12"
+                :md="8"
+                :lg="8"
+                :xl="8" v-for="i in 3" :key="i" class="mb-4">
           <el-card :body-style="{ padding: '0px' }">
             <el-skeleton animated>
               <template #template>
@@ -28,14 +32,29 @@
 
       <!-- Если есть данные, показываем карточки -->
       <el-row v-else :gutter="20" class="card__list">
-        <Card v-for="elem in filteredFavorites" :key="elem.idMeal" :id="elem.idMeal"
-          :strMealThumb="elem.strMealThumb" :strMeal="elem.strMeal" :strCategory="elem.strCategory" :strArea="elem.strArea" @toggle="fav.toggleFavorite(elem)"
+        <el-col
+          :xs="24"
+          :sm="12"
+          :md="8"
+          :lg="8"
+          :xl="8"
+          v-for="elem in filteredFavorites"
+          :key="elem.idMeal"
         >
-        <template #icon-star>
-          <el-icon v-if="fav.isFavorite(elem.idMeal)"><StarFilled /></el-icon>
-          <el-icon v-else><Star /></el-icon>
-        </template>
-      </Card>
+          <Card
+            :id="elem.idMeal"
+            :strMealThumb="elem.strMealThumb"
+            :strMeal="elem.strMeal"
+            :strCategory="elem.strCategory"
+            :strArea="elem.strArea"
+            @toggle="fav.toggleFavorite(elem)"
+          >
+            <template #icon-star>
+              <el-icon v-if="fav.isFavorite(elem.idMeal)"><StarFilled /></el-icon>
+              <el-icon v-else><Star /></el-icon>
+            </template>
+          </Card>
+        </el-col>
       </el-row>
     </div>
   </main>

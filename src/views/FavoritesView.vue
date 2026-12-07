@@ -10,13 +10,28 @@
 
       <!-- Вывод карточек -->
       <el-row v-else :gutter="20" class="card__list">
-        <Card v-for="elem in filteredFavorites" :key="elem.idMeal" :id="elem.idMeal"
-          :strMealThumb="elem.strMealThumb" :strMeal="elem.strMeal" :strCategory="elem.strCategory" :strArea="elem.strArea" @toggle="fav.toggleFavorite(elem)"
+        <el-col
+          :xs="24"
+          :sm="12"
+          :md="8"
+          :lg="8"
+          :xl="8"
+          v-for="elem in filteredFavorites"
+          :key="elem.idMeal"
         >
-        <template #icon-star>
-          <el-icon><StarFilled /></el-icon>
-        </template>
-      </Card>
+          <Card
+            :id="elem.idMeal"
+            :strMealThumb="elem.strMealThumb"
+            :strMeal="elem.strMeal"
+            :strCategory="elem.strCategory"
+            :strArea="elem.strArea"
+            @toggle="fav.toggleFavorite(elem)"
+          >
+            <template #icon-star>
+              <el-icon><StarFilled /></el-icon>
+            </template>
+          </Card>
+        </el-col>
       </el-row>
     </div>
   </main>
