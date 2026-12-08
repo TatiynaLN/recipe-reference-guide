@@ -1,16 +1,16 @@
 <template>
-  <div class="detail" v-if="elem.strMeal">
+  <div class="detail" v-if="elem && elem.strMeal">
     <div class="container">
       <RouterLink to="/" class="back-link">← Назад к списку</RouterLink>
       <div class="detail__inner">
         <h1 class="detail__title">{{elem.strMeal}}</h1>
         <div class="detail__row">
-          <el-button type="warning" plain @click="fav.toggleFavorite(elem)">
-            <el-icon v-if="fav.isFavorite(elem.idMeal)"><StarFilled /></el-icon>
+          <el-button type="warning" plain @click="favoriteList.toggleFavorite(elem)">
+            <el-icon v-if="favoriteList.isFavorite(elem.idMeal)"><StarFilled /></el-icon>
             <el-icon v-else><Star /></el-icon>
           </el-button>
           <el-button type="warning" plain @click="shopList.addIngredients(elem)">
-            <el-icon :color="white"><ShoppingCartFull /></el-icon>
+            <el-icon><ShoppingCartFull /></el-icon>
           </el-button>
         </div>
         <div class="detail__recipe">
@@ -46,22 +46,25 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
   import { useRoute } from 'vue-router'
-  import { ref, onMounted } from 'vue'
-  import { meal } from '@/api/meal.js'
-  import { favorites } from '@/stores/favorites.js'
-  import { useShoppingList } from '@/stores/shoppingList.js'
+  import { ref, watch } from 'vue'
+  import { getMeal } from '@/api/recipes'
+  import { favorites } from '@/stores/favorites'
+  import { useShoppingList } from '@/stores/shoppingList'
+  import type { Recipe } from '@/types'
 
-  const fav = favorites()
+  const favoriteList = favorites()
   const route = useRoute()
-  const elem = ref({})
+  const elem = ref<Recipe | null>(null)
   const shopList = useShoppingList()
 
-  onMounted(async () => {
-    console.log(elem.value)
-    return elem.value = await meal(route.params.id)
-  })
+  watch(
+    () => route.params.id,
+    async (newId) => {
+      elem.value = await getMeal(newId as string)
+    }, { immediate: true }
+  )
 </script>
 
 <style lang="scss" scoped>

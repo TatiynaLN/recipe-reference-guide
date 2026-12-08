@@ -19,17 +19,17 @@
   </el-card>
 </template>
 
-<script setup>
-    import { Star } from '@element-plus/icons-vue'
-    const props = defineProps({
-        id: [String, Number],
-        strMealThumb: String,
-        strMeal: String,
-        strCategory: String,
-        strArea: String
-    })
+<script setup lang="ts">
+  import { Star } from '@element-plus/icons-vue'
+  const props = defineProps<{
+      id: string,
+      strMealThumb: string,
+      strMeal: string,
+      strCategory: string,
+      strArea: string
+  }>()
 
-    defineEmits('toggle')
+  defineEmits(['toggle'])
 </script>
 
 <style lang="scss" scoped>

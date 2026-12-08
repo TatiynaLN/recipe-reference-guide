@@ -26,7 +26,7 @@
 
       <!-- Если загрузка закончилась и ничего нет, показываем пустоту -->
       <el-empty
-        v-else-if="recipes.length === 0"
+        v-else-if="filteredRecipes.length === 0"
         description="Ничего не найдено"
       />
 
@@ -38,7 +38,7 @@
           :md="8"
           :lg="8"
           :xl="8"
-          v-for="elem in filteredFavorites"
+          v-for="elem in filteredRecipes"
           :key="elem.idMeal"
         >
           <Card
@@ -47,10 +47,10 @@
             :strMeal="elem.strMeal"
             :strCategory="elem.strCategory"
             :strArea="elem.strArea"
-            @toggle="fav.toggleFavorite(elem)"
+            @toggle="favoriteList.toggleFavorite(elem)"
           >
             <template #icon-star>
-              <el-icon v-if="fav.isFavorite(elem.idMeal)"><StarFilled /></el-icon>
+              <el-icon v-if="favoriteList.isFavorite(elem.idMeal)"><StarFilled /></el-icon>
               <el-icon v-else><Star /></el-icon>
             </template>
           </Card>
@@ -60,38 +60,29 @@
   </main>
 </template>
 
-<script setup>
-  import { onMounted, ref, computed } from 'vue'
+<script setup lang="ts">
+  import { onMounted, ref } from 'vue'
 
   import Search from '@/components/Search.vue'
   import Card from '@/components/Card.vue'
-  import { getMeals } from '@/api/meals.js'
-  import { favorites } from '@/stores/favorites.js'
+  import { getMeals } from '@/api/recipes'
+  import { favorites } from '@/stores/favorites'
+  import { useRecipeSearch } from '@/composables/useRecipeSearch'
 
-  const fav = favorites()
+  const favoriteList = favorites()
   const searchQuery = ref('')
   const recipes = ref([])
   const isLoading = ref(false)
 
-  const filteredFavorites = computed(() => {
-    if (!searchQuery.value.trim()) {
-      return recipes.value
-    }
-
-    const query = searchQuery.value.toLowerCase()
-    return recipes.value.filter(meal =>
-      meal.strMeal.toLowerCase().includes(query) ||
-      meal.strCategory.toLowerCase().includes(query)
-    )
-  })
+  const filteredRecipes = useRecipeSearch(recipes, searchQuery)
 
   onMounted(async () => {
-    revriteRecipes()
+    loadRecipes()
   })
-
-  const revriteRecipes = async () => {
+  
+  const loadRecipes = async () => {
     isLoading.value = true
-    recipes.value = await getMeals(searchQuery.value)
+    recipes.value = await getMeals('')
     isLoading.value = false
   }
 </script>

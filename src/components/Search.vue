@@ -4,14 +4,12 @@
     </div>
 </template>
 
-<script setup>
-    const props = defineProps(
-        {
-            placeholder: String
-        }
-    )
+<script setup lang="ts">
+    const props = defineProps<{
+        placeholder: string
+    }>()
 
-    const searchModel = defineModel()
+    const searchModel = defineModel<string>()
 </script>
 
 <style lang="scss" scoped>

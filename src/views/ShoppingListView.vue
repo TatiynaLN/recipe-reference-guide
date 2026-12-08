@@ -14,7 +14,9 @@
                             <div class="shop-list__item" v-for="item in shoppingItems" :key="item.id" :id="item.id">
                                 <div class="shop-list__hide-checkbox">
                                     <el-checkbox :model-value="item.isBought"
-                                        @change="shopList.toggleBought(item)" class="shop-list__input" :label="item.name"/>
+                                        @change="shopList.toggleBought(item)" class="shop-list__input">
+                                        {{item.name}}
+                                    </el-checkbox>
                                 </div>
                                 <el-button type="danger" :icon="Delete" circle @click="shopList.removeItem(item)"/>
                             </div>
@@ -41,7 +43,7 @@
         </div>
     </main>
 </template>
-<script setup>
+<script setup lang="ts">
 import { Delete } from '@element-plus/icons-vue'
 import { useShoppingList } from '@/stores/shoppingList';
 import { storeToRefs } from 'pinia';

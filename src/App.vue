@@ -27,7 +27,7 @@
     </div>
   </footer>
 </template>
-<script setup>
+<script setup lang="ts">
   import { RouterLink, RouterView } from 'vue-router'
 
   import { favorites } from '@/stores/favorites.js'
