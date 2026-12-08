@@ -18,7 +18,7 @@
                                         {{item.name}}
                                     </el-checkbox>
                                 </div>
-                                <el-button type="danger" :icon="Delete" circle @click="shopList.removeItem(item)"/>
+                                <el-button class="shop-list__item-remove" type="danger" :icon="Delete" circle @click="shopList.removeItem(item)"/>
                             </div>
                         </div>
                         <el-popover :visible="visible" placement="right-start" :width="280">
@@ -78,8 +78,8 @@ const clearListAndClosePopover = () => {
         }
 
         &__list {
-            display: grid;
-            gap: 16px;
+            display: flex;
+            flex-direction: column;
             width: 100%;
             max-width: max-content;
             margin-bottom: 32px;
@@ -87,10 +87,26 @@ const clearListAndClosePopover = () => {
 
         &__item {
             display: grid;
-            grid-template-columns: 1fr auto;
+            grid-template-columns: 1fr 24px;
+            align-items: center;
             gap: 24px;
-            padding: 6px 0;
+            width: 100%;
+            padding: 6px 6px 6px 0;
             border-bottom: 1px solid #dcdfe6;
+            transition: all .3s;
+
+            &:hover {
+                background-color: rgba(#dcdfe6, .5);
+            }
+
+            &-remove {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        &__input {
+            width: 100%;
         }
 
         &__hide-checkbox :deep(.el-checkbox__input) {
@@ -106,6 +122,7 @@ const clearListAndClosePopover = () => {
             + .el-checkbox__label {
                 color: #000;
                 font-size: 16px;
+                white-space: normal;
             }
         }
     }

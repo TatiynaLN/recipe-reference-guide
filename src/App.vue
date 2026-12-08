@@ -118,6 +118,7 @@
 
     &__nav {
       display: flex;
+      flex-wrap: wrap;
       gap: 16px;
     }
   }

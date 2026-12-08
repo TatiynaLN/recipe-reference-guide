@@ -1,44 +1,32 @@
-# .
+# Кулинарная книга (Recipe Reference Guide)
 
-This template should help get you started developing with Vue 3 in Vite.
+SPA-приложение для поиска рецептов, сохранения избранного и формирования списка покупок.
 
-## Recommended IDE Setup
+**Демо:** [https://tatiynaln.github.io/recipe-reference-guide/](https://tatiynaln.github.io/recipe-reference-guide/)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+### Стек технологий:
+*   **Vue 3** (Composition API, `<script setup>`)
+*   **TypeScript** (строгая типизация компонентов, стейта и API)
+*   **Vue Router** (динамическая маршрутизация)
+*   **Pinia** (управление состоянием, сохранение в `localStorage`)
+*   **Element Plus** (UI-библиотека)
+*   **Vite** (сборщик)
+*   **SCSS** (БЭМ-нейминг, адаптивная верстка)
 
-## Recommended Browser Setup
+###  Реализованный функционал:
+*   Поиск рецептов в реальном времени.
+*   Детальная страница рецепта с ингредиентами и инструкцией.
+*   Добавление/удаление рецептов в «Избранное».
+*   Генерация списка покупок на основе ингредиентов рецепта (с возможностью отмечать купленное).
+*   Сохранение состояния (Избранное, Список покупок) в `localStorage`.
+*   Адаптивный дизайн (мобилки, планшеты, десктоп).
+*   Кастомные composables для переиспользования логики.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+### Главная 
+* ![alt text](home.png)
 
-## Customize configuration
+### Избранное 
+* ![alt text](favorite.png)
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+### Список покупок
+* ![alt text](shopping.png)
