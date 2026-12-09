@@ -68,10 +68,11 @@
   import { getMeals } from '@/api/recipes'
   import { favorites } from '@/stores/favorites'
   import { useRecipeSearch } from '@/composables/useRecipeSearch'
+  import type { Recipe } from '@/types'
 
   const favoriteList = favorites()
   const searchQuery = ref('')
-  const recipes = ref([])
+  const recipes = ref<Recipe[]>([]) 
   const isLoading = ref(false)
 
   const filteredRecipes = useRecipeSearch(recipes, searchQuery)

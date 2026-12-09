@@ -30,7 +30,7 @@
 <script setup lang="ts">
   import { RouterLink, RouterView } from 'vue-router'
 
-  import { favorites } from '@/stores/favorites.js'
+  import { favorites } from '@/stores/favorites'
   import { storeToRefs } from 'pinia'
 
   const favList = favorites()
