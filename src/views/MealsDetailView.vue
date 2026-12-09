@@ -1,5 +1,5 @@
 <template>
-  <div class="detail" v-if="elem && elem.strMeal">
+  <div class="detail" v-if="elem?.strMeal">
     <div class="container">
       <RouterLink to="/" class="back-link">← Назад к списку</RouterLink>
       <div class="detail__inner">
