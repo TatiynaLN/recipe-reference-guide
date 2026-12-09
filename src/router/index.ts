@@ -1,17 +1,11 @@
-import { createRouter, createWebHistory } from 'vue-router'
+// заменила createWebHistory на createWebHashHistory, по причине 404 ошибки при перезагрузке страниц, всех кроме главной 
+import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import FavoritesView from '../views/FavoritesView.vue'
 import ShoppingListView from '../views/ShoppingListView.vue'
 
-// Проверяем, есть ли параметр redirect (когда сработал 404.html)
-const redirectPath = new URLSearchParams(window.location.search).get('redirect');
-if (redirectPath) {
-  // Убираем параметр из URL и заменяем на нужный путь
-  window.history.replaceState(null, '', redirectPath);
-}
-
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
